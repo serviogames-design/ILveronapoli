@@ -1,7 +1,7 @@
 .entrance-active,.entrance-active body{overflow:hidden;overscroll-behavior:none}
 .entrance{position:fixed;inset:0;z-index:1000;background:#e4d4b5;overflow:hidden;isolation:isolate;touch-action:none;color:#263f31}
-.entrance-scene{position:absolute;left:50%;top:50%;width:min(100vw,calc(177.69svh - 199.0128px));height:auto;aspect-ratio:1672/941;margin:0;transform:translate(-50%,-50%);transform-origin:50.87% 61.69%;perspective:1400px;will-change:transform}
-.entrance-portal{position:absolute;left:43.72%;top:32.73%;width:14.294%;height:57.917%;overflow:hidden;background:#f6f2e7}
+.entrance-scene{opacity:0;position:absolute;left:50%;top:50%;width:min(100vw,calc(177.69svh - 199.0128px));height:auto;aspect-ratio:1672/941;margin:0;transform:translate(-50%,-50%);transform-origin:50.87% 61.69%;perspective:1400px;will-change:transform}
+.entrance-portal{position:absolute;left:43.72%;top:32.73%;width:14.294%;height:57.917%;overflow:hidden;background:#f6f2e7;visibility:hidden}
 .entrance-page{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--page-scale));transform-origin:center;overflow:hidden;background:#173b2d;pointer-events:none}
 .entrance-page>.header,.entrance-page>.hero{width:100%}.entrance-page>.floating-wa{position:absolute}
 .entrance-wall{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;max-width:none;pointer-events:none}
@@ -9,6 +9,8 @@
 .entrance-title{position:absolute;left:0;right:0;top:0;margin:0;padding:calc(18px + env(safe-area-inset-top)) 16px 18px;text-align:center;font:400 14px/1.5 Arial,sans-serif;letter-spacing:2px;background:#e4d4b5;z-index:1}
 .entrance-skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));right:24px;min-height:44px;min-width:100px;border:1px solid #eee5cf99;border-radius:30px;padding:10px 20px;background:#193d34e8;color:#fff5df;font:400 14px/1.5 Arial,sans-serif;cursor:pointer;z-index:2;touch-action:manipulation}
 .entrance-skip span{margin-left:12px}.entrance-skip:focus-visible{outline:3px solid #f1c869;outline-offset:4px}
+.entrance.is-ready .entrance-portal{visibility:visible}
+.entrance.is-ready .entrance-scene{opacity:1}
 /* The entrance always plays, even when other site effects are reduced. */
 .entrance.is-ready .entrance-door{animation:entrance-door 2.2s .35s cubic-bezier(.4,0,.2,1) both!important}
 .entrance.is-ready .entrance-scene{animation:entrance-camera 3.4s 1.1s cubic-bezier(.45,0,.2,1) both!important}
@@ -24,4 +26,6 @@
   .entrance-title{top:8svh;padding:0 18px;background:none;font-size:12px;letter-spacing:1.4px}
   .entrance-skip{bottom:calc(7svh + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%)}
 }
+
+
 

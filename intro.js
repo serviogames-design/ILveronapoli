@@ -2,6 +2,7 @@
   function showEntrance(){
     if(document.querySelector('.entrance'))return;
     const root=document.documentElement;
+    if(!location.hash)window.scrollTo(0,0);
     const intro=document.createElement('div');
     intro.className='entrance';
     intro.setAttribute('aria-label','Entrada a Il Vero Napoli');
@@ -61,3 +62,4 @@
   showEntrance();
   window.addEventListener('pageshow',e=>{if(e.persisted)showEntrance()});
 })();
+
