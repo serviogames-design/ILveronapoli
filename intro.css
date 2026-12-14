@@ -1,18 +1,27 @@
 .entrance-active,.entrance-active body{overflow:hidden;overscroll-behavior:none}
-.entrance{position:fixed;inset:0;z-index:1000;background:#14251d;overflow:hidden;isolation:isolate;touch-action:none;color:#263f31}
-.entrance-scene{position:absolute;left:50%;top:50%;width:max(100vw,177.69svh);height:max(56.28vw,100svh);margin:0;transform:translate(-50%,-50%);transform-origin:50.87% 61.69%;perspective:1400px;will-change:transform}
-.entrance-wall{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;max-width:none}
-.entrance-door{position:absolute;left:43.72%;top:32.73%;width:14.294%;height:57.917%;max-width:none;object-fit:fill;transform-origin:right center;backface-visibility:hidden;will-change:transform;filter:brightness(1)}
+.entrance{position:fixed;inset:0;z-index:1000;background:#e4d4b5;overflow:hidden;isolation:isolate;touch-action:none;color:#263f31}
+.entrance-scene{position:absolute;left:50%;top:50%;width:min(100vw,calc(177.69svh - 199.0128px));height:auto;aspect-ratio:1672/941;margin:0;transform:translate(-50%,-50%);transform-origin:50.87% 61.69%;perspective:1400px;will-change:transform}
+.entrance-portal{position:absolute;left:43.72%;top:32.73%;width:14.294%;height:57.917%;overflow:hidden;background:#f6f2e7}
+.entrance-page{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--page-scale));transform-origin:center;overflow:hidden;background:#173b2d;pointer-events:none}
+.entrance-page>.header,.entrance-page>.hero{width:100%}.entrance-page>.floating-wa{position:absolute}
+.entrance-wall{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;max-width:none;pointer-events:none}
+.entrance-door{position:absolute;left:43.72%;top:32.73%;width:14.294%;height:57.917%;max-width:none;object-fit:fill;transform-origin:right center;backface-visibility:hidden;will-change:transform}
 .entrance-title{position:absolute;left:0;right:0;top:0;margin:0;padding:calc(18px + env(safe-area-inset-top)) 16px 18px;text-align:center;font:400 14px/1.5 Arial,sans-serif;letter-spacing:2px;background:#e4d4b5;z-index:1}
-.entrance-skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));right:24px;min-height:44px;min-width:100px;border:1px solid #eee5cf99;border-radius:30px;padding:10px 20px;background:#193d34d9;color:#fff5df;font:400 14px/1.5 Arial,sans-serif;cursor:pointer;z-index:2;touch-action:manipulation}
+.entrance-skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));right:24px;min-height:44px;min-width:100px;border:1px solid #eee5cf99;border-radius:30px;padding:10px 20px;background:#193d34e8;color:#fff5df;font:400 14px/1.5 Arial,sans-serif;cursor:pointer;z-index:2;touch-action:manipulation}
 .entrance-skip span{margin-left:12px}.entrance-skip:focus-visible{outline:3px solid #f1c869;outline-offset:4px}
-.entrance.is-ready .entrance-door{animation:entrance-door 2.5s .4s cubic-bezier(.4,0,.2,1) both}
-.entrance.is-ready .entrance-scene{animation:entrance-camera 3s 1.1s cubic-bezier(.45,0,.2,1) both}
-.entrance.is-ready .entrance-title{animation:entrance-title .6s 1.3s ease both}
-.entrance.is-ready{animation:entrance-reveal .65s 3.7s ease both}
-@keyframes entrance-door{to{transform:rotateY(-88deg);filter:brightness(.72)}}
-@keyframes entrance-camera{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(9)}}
+/* The entrance always plays, even when other site effects are reduced. */
+.entrance.is-ready .entrance-door{animation:entrance-door 2.2s .35s cubic-bezier(.4,0,.2,1) both!important}
+.entrance.is-ready .entrance-scene{animation:entrance-camera 3.4s 1.1s cubic-bezier(.45,0,.2,1) both!important}
+.entrance.is-ready .entrance-title{animation:entrance-title .6s 1.6s ease both!important}
+.entrance.is-ready{animation:entrance-reveal .5s 4.45s ease both!important}
+@keyframes entrance-door{to{transform:rotateY(-89deg);filter:brightness(.78)}}
+@keyframes entrance-camera{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50.87%,-61.69%) scale(var(--camera-zoom))}}
 @keyframes entrance-title{to{opacity:0;transform:translateY(-8px)}}
 @keyframes entrance-reveal{to{opacity:0;visibility:hidden}}
-@media(max-width:760px){.entrance-title{font-size:12px;letter-spacing:1.4px}.entrance-skip{bottom:calc(20px + env(safe-area-inset-bottom));right:18px}@keyframes entrance-camera{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(4.5)}}}
-@media(prefers-reduced-motion:reduce){.entrance{display:none!important}}
+@media(max-width:760px){
+  .entrance-scene{width:min(210vw,110svh);height:min(118.21vw,61.91svh)}
+  .entrance-wall{mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 93%,transparent)}
+  .entrance-title{top:8svh;padding:0 18px;background:none;font-size:12px;letter-spacing:1.4px}
+  .entrance-skip{bottom:calc(7svh + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%)}
+}
+
