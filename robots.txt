@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://veronapoli.vercel.app/sitemap.xml
+Sitemap: https://www.ilveronapolidepartamentos.com.ar/sitemap.xml
